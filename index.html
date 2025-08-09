@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JFC-IT Scavenger Hunt</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    font-family: 'Courier New', monospace;
+    color: #00ff66;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  /* Matrix Falling Code Canvas */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+  }
+
+  /* Letter Reveal Box */
+  .letter {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 20px #00ff66;
+    width: 90%; /* flexible for mobile */
+    max-width: 600px;
+    padding: 5vw; /* scales padding */
+    animation: fadeIn 3s ease-in-out;
+  }
+
+  /* Responsive Typewriter Effect */
+  .typewriter {
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border-right: .15em solid #00ff66;
+    animation: typing 5s steps(60, end), blink-caret 0.75s step-end infinite;
+    font-size: clamp(14px, 2.5vw, 18px); /* auto font scaling */
+    line-height: 1.5;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ff66; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    text-align: center;
+    color: #00ff66;
+    text-shadow: 0 0 5px #00ff66, 0 0 10px #00ff66;
+    font-size: clamp(20px, 5vw, 28px);
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling Code Canvas -->
+<canvas id="matrix"></canvas>
+
+<!-- Message -->
+<div class="letter">
+  <p class="typewriter">
+Greetings. 
+
+We are seeking sharp minds who can read what others overlook. If you can untangle codes and uncover hidden meanings, the first challenge awaits. Decipher what sleeps beneath the noise, follow each thread to its end. For the first to arrive, the reward will be counted in four silent digits.
+
+Good luck.
+4729
+  </p>
+</div>
+
+<script>
+/* Matrix Falling Code Effect */
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+}
+resizeCanvas();
+
+const letters = 'アァイィウヴエェオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤャユュヨョラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const matrix = letters.split('');
+
+let fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = Array.from({ length: columns }).fill(1);
+
+function draw() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#00ff66';
+  ctx.font = fontSize + 'px monospace';
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = matrix[Math.floor(Math.random() * matrix.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 33);
+
+/* Update on screen resize */
+window.addEventListener('resize', () => {
+    resizeCanvas();
+    columns = canvas.width / fontSize;
+    drops = Array.from({ length: columns }).fill(1);
+});
+</script>
+
+</body>
+</html>
